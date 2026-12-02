@@ -102,6 +102,28 @@ The tables below are a migration guide, not a promise that old command lines wil
     which cleaned up transient data after the run completed, Nextflow keeps the
     working data for resume and debugging unless you remove it explicitly.
 
+### Options with no InterProScan 6 equivalent
+
+| InterProScan 5                | InterProScan 6                                                                                                                 |
+|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `-iprlookup, --iprlookup`     | No option needed: matches are always annotated with their InterPro entry, where one exists.                                    |
+| `-ms, --minsize`              | No option: nucleic acid sequences are translated into ORFs using the default settings of `esl-translate`.                      |
+| `-dra`, `-mode`, `-verbose`   | No option.                                                                                                                      |
+
+### New options in InterProScan 6
+
+These options have no InterProScan 5 equivalent, mainly because InterProScan 6 downloads its data instead of shipping it, and because some analyses are not run by default.
+
+| Option                          | Description                                                                                                         |
+|---------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| `--datadir`                     | Directory where InterProScan stores the data it downloads. Required for analyses that use data files (for example, Pfam or CDD). |
+| `--interpro`                    | InterPro data release to use. Default: the latest release that is compatible with your InterProScan version.       |
+| `--skip-interpro-version-check` | Do not check that the InterPro data release is compatible with your InterProScan version.                          |
+| `--globus`                      | Download data from the Globus mirror instead of the EMBL-EBI FTP site.                                              |
+| `--run-ml`                      | Run the machine learning (ML) analyses, which are not run by default (see [Analyses](#analyses)).                   |
+| `--use-gpu`                     | Use GPU acceleration for the ML analyses that support it.                                                           |
+| `--skip-repr-locations`         | Do not identify [representative locations](representative_locations.md).                                           |
+
 
 ## Analyses
 
@@ -120,12 +142,21 @@ InterProScan 6 also adds the following analyses:
 |-------------|----------------------------------------------------------------------|-------------------------------------------------------------------------------|
 | DeepTMHMM   | [Hallgren et al., 2022](https://doi.org/10.1101/2022.04.08.487609)   | Prediction of transmembrane helices                                           |
 | DeepTMHMM2  | [Teufel et al., 2026](https://doi.org/10.64898/2026.08.24.746435)    | Prediction of transmembrane protein topology and membrane type                |
+| InterPro-N  |                                                                      | Machine learning prediction of InterPro member database signature matches    |
 | SignalP 6   | [Teufel et al., 2022](https://doi.org/10.1038/s41587-021-01156-3)    | Prediction of signal peptides and their cleavage sites in all domains of life |
 | TMbed       | [Bernhofer & Rost, 2022](https://doi.org/10.1186/s12859-022-04873-x) | Prediction of transmembrane proteins through Language Model embeddings        |
 
+!!! warning
+
+    All of the analyses added in InterProScan 6 are machine learning (ML) analyses, and they are **not run by default**.
+    In InterProScan 5, SignalP and TMHMM ran by default. If your workflow relies on signal peptide or
+    transmembrane predictions, either add `--run-ml` to run all ML analyses, or list the analyses
+    you need in `--applications` (for example, `--applications pfam,signalp_euk,deeptmhmm`).
+    Some of these analyses also need extra set-up: see [Licensed applications](licensed_applications.md).
+
 !!! info
 
-    SignalP supports two analysis modes: one for prokaryotic sequences and one for eukaryotic sequences.
+    SignalP supports two analysis modes: one for prokaryotic sequences (`signalp_prok`) and one for eukaryotic sequences (`signalp_euk`).
     If you previously treated SignalP as a single fixed analysis, update that assumption in your pipeline configuration.
 
 ## Output files
@@ -136,11 +167,12 @@ The main differences are:
 
 - InterProScan 6 adds a top-level `interpro-version` field/attribute alongside `interproscan-version`.
 - XML no longer uses analysis-specific element names. It switches to a generic `match/location/fragment/site` structure.
-- JSON adds a `source` field on each match. In the current output it is the same as `signature.signatureLibraryRelease.library`, but it is intended to carry the origin of a match in future model-based outputs, while `signature.signatureLibraryRelease.library` continues to identify the target member database.
+- JSON and XML add a `source` field on each match, which records what produced the match. `signature.signatureLibraryRelease.library` identifies the member database the signature belongs to. For most analyses, the two values are the same. They differ for InterPro-N: its matches have `source` set to `InterPro-N`, while `library` is the member database of the predicted signature (for example, `Pfam`).
 - Some library names are normalised in InterProScan 6, so literal string checks may need updating:
 
 | InterProScan 5 | InterProScan 6 |
 |---|---|
+| `ANTIFAM` | `AntiFam` |
 | `CDD` | `CDD` |
 | `COILS` | `COILS` |
 | `FUNFAM` | `CATH-FunFam` |
@@ -150,13 +182,17 @@ The main differences are:
 | `NCBIFAM` | `NCBIFAM` |
 | `PANTHER` | `PANTHER` |
 | `PFAM` | `Pfam` |
+| `PHOBIUS` | `Phobius` |
 | `PIRSF` | `PIRSF` |
 | `PIRSR` | `PIRSR` |
 | `PRINTS` | `PRINTS` |
 | `PROSITE_PATTERNS` | `PROSITE patterns` |
 | `PROSITE_PROFILES` | `PROSITE profiles` |
+| `SFLD` | `SFLD` |
+| `SIGNALP_EUK`, `SIGNALP_GRAM_POSITIVE`, `SIGNALP_GRAM_NEGATIVE` | `SignalP` |
 | `SMART` | `SMART` |
 | `SUPERFAMILY` | `SUPERFAMILY` |
+| `TMHMM` | N/A (use `DeepTMHMM`, `DeepTMHMM2` or `TMbed`) |
 
 - Some per-location fields are now exposed on the generic `location` object, for example `alignment`, `cigarAlignment`, `level` and `sites`.
 
@@ -197,6 +233,6 @@ The same simplification shows up in JSON:
 When migrating downstream pipelines:
 
 1. In XML, replace selectors based on analysis-specific tags such as `hmmer3-match` with selectors over generic `match/location/fragment/site` elements.
-2. Use `signature.signatureLibraryRelease.library` to identify the member database, and treat `source` as the match-origin field.
+2. Use `signature.signatureLibraryRelease.library` to identify the member database, and use `source` to identify what produced the match. Do not assume the two are always equal: they differ for InterPro-N matches.
 3. Update hard-coded library names to the InterProScan 6 labels.
 4. Change tests to compare InterProScan 5 and 6 outputs semantically rather than expecting byte-for-byte equality.
