@@ -497,7 +497,7 @@ class InterProScan {
 
     static List parseAppsConfig(Boolean useGpu, List<String> apps, Path appsConfigFile) {
         ConfigSlurper configSlurper = new ConfigSlurper()
-        def config = configSlurper.parse(appsConfigFile.toURI().toURL())
+        def config = configSlurper.parse(appsConfigFile.toUri().toURL())
         def warn = null
         def appsConfig = config.params.appsConfig
         
