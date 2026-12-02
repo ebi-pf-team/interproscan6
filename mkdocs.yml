@@ -42,6 +42,7 @@ nav:
       - Scaling InterProScan: scaling.md
   - Output: output.md
   - Matches API: matches_api.md
+  - Integrating into a Nextflow pipeline: integrating.md
   - Migrating from InterProScan 5: interproscan5.md
 
 markdown_extensions:

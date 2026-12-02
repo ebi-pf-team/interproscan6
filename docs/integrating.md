@@ -178,3 +178,51 @@ To scan the input sequences with the selected analyses, include [`SCAN_SEQUENCES
 ```groovy
 include { SCAN_SEQUENCES } from './subworkflows/interproscan6/subworkflows/scan'
 ```
+
+## Alternative: run InterProScan with `nextflow run` from a process
+
+If you want the quickest possible set-up, you can run InterProScan as a separate pipeline from inside a process of your own pipeline. You don't need a submodule or any copied files, but InterProScan runs as a black box (see the trade-offs below).
+
+```groovy
+process RUN_INTERPROSCAN {
+    executor 'local'   // this process only supervises the inner run, so keep it off the scheduler
+
+    publishDir "results", mode: 'copy', saveAs: { f -> file(f).name }
+
+    input:
+    path fasta
+
+    output:
+    path "results/*.tsv", emit: tsv
+
+    script:
+    """
+    export NXF_ANSI_LOG=false     # plain log output, readable in .command.log
+    export NXF_SYNTAX_PARSER=v2   # needed on Nextflow versions before 26.04
+
+    nextflow run ebi-pf-team/interproscan6 \\
+        -r 6.0.3.0 \\
+        -profile docker \\
+        --input ${fasta} \\
+        --outdir results \\
+        --outprefix ${fasta.name} \\
+        --applications pfam,coils,mobidblite \\
+        --formats tsv \\
+        --datadir /absolute/path/to/ips6-data
+    """
+}
+
+workflow {
+    RUN_INTERPROSCAN(channel.fromPath("input.faa"))
+    // pass RUN_INTERPROSCAN.out.tsv to your downstream processes
+}
+```
+
+The process has no container: it runs Nextflow on the host, and that inner Nextflow run starts InterProScan's containers. For a working version, see the `nextflow-run/` folder of the [example pipeline](https://github.com/ebi-pf-team/interproscan6-pipeline-example).
+
+Compared with including InterProScan's workflows, this approach has these trade-offs:
+
+- **Nextflow and Java must be installed on the host** where the process runs.
+- **Resume is all or nothing.** If the inner run fails partway through, running your pipeline again with `-resume` reruns InterProScan from the start.
+- **InterProScan's tasks are hidden from your pipeline.** They don't appear in its reports, timeline or trace, and your pipeline's executor and resource settings don't apply to them. To run them on a scheduler, give the inner run a profile such as `-profile slurm,singularity`. The inner run's log is in the `RUN_INTERPROSCAN` task directory (`.command.log`).
+- **Use an absolute path for `--datadir`.** Each task runs in its own work directory, so a relative path would download the data again for every run.
