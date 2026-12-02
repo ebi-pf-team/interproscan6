@@ -32,31 +32,32 @@ git add .gitmodules subworkflows/interproscan6
 git commit -m "Add InterProScan 6.0.3.0 as a submodule"
 ```
 
-## 2. Copy the InterProScan library
+## 2. Copy the InterProScan `lib`, `bin` and `assets` files
 
-InterProScan uses Groovy helper classes and Java libraries stored in its `lib/` directory. Nextflow only loads the `lib/` directory of the pipeline that is launched, so copy these files into your own pipeline's `lib/` directory:
+Nextflow only uses the `lib/`, `bin/` and `assets/` directories of the pipeline that is launched, not those of included workflows. InterProScan needs all three:
+
+- `lib/`: Groovy helper classes and Java libraries
+- `bin/`: scripts that InterProScan processes run (for example, `add-xrefs.groovy`)
+- `assets/`: placeholder files that InterProScan loads from `${projectDir}/assets`
+
+Copy them into the matching directories of your own pipeline:
 
 ```bash
-mkdir -p lib
+mkdir -p lib bin assets
 cp -r subworkflows/interproscan6/lib/* lib/
+cp -r subworkflows/interproscan6/bin/* bin/
+cp -r subworkflows/interproscan6/assets/* assets/
 ```
+
+If any of these files are missing, the pipeline fails partway through a run. For example, if `bin/` isn't copied, it fails with `add-xrefs.groovy: command not found`.
 
 !!! tip
 
-    Repeat this step whenever you update the submodule to a new InterProScan release.
+    Repeat this step whenever you update the submodule to a new InterProScan release. Copy the files again so they match the new release.
 
 ## 3. Configure your pipeline
 
-InterProScan processes use resource labels (such as `mem_high` and `time_long`) and, for some analyses, a `dynamic` label that reads `params.cpus`. Include the InterProScan base configuration in your `nextflow.config` and define the parameters it uses:
-
-```groovy
-params {
-    cpus       = 1  // CPUs for multi-threaded InterProScan processes
-    maxWorkers = 0  // maximum number of CPUs used by the local executor (0 = no limit)
-}
-
-includeConfig "subworkflows/interproscan6/conf/profiles/base.config"
-```
+Include the InterProScan base configuration (`subworkflows/interproscan6/conf/profiles/base.config`) into your pipelines `nextflow.config` and update the parameters as required.
 
 The container images are defined in the InterProScan modules, so you only need to enable a container runtime. To do this, include the matching InterProScan profile, for example:
 
