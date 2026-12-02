@@ -8,7 +8,7 @@ You can add InterProScan 6 directly to your own Nextflow pipelines by including 
 
 !!! tip "Example pipeline"
 
-    For a complete, working example of the steps on this page, see [interproscan6-pipeline-example](https://github.com/ebi-pf-team/interproscan6-pipeline-example).
+    For a complete, working example of the steps on this page, see [Example 1](https://github.com/ebi-pf-team/interproscan6-pipeline-example/tree/master/example_1) in [interproscan6-pipeline-example](https://github.com/ebi-pf-team/interproscan6-pipeline-example).
     It runs InterProScan and then passes the results to a downstream step. You can clone it and use it as a starting point for your own pipeline.
 
 ## 1. Add InterProScan as a Git submodule
@@ -218,7 +218,7 @@ workflow {
 }
 ```
 
-The process has no container: it runs Nextflow on the host, and that inner Nextflow run starts InterProScan's containers. For a working version, see the `nextflow-run/` folder of the [example pipeline](https://github.com/ebi-pf-team/interproscan6-pipeline-example).
+The process has no container: it runs Nextflow on the host, and that inner Nextflow run starts InterProScan's containers. For a working version, see [Example 2](https://github.com/ebi-pf-team/interproscan6-pipeline-example/tree/master/example_2) of the example pipelines.
 
 Compared with including InterProScan's workflows, this approach has these trade-offs:
 
