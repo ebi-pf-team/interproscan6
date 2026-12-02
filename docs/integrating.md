@@ -6,6 +6,11 @@ You can add InterProScan 6 directly to your own Nextflow pipelines by including 
 
     InterProScan requires Nextflow **25.10.4 or later**. Your pipeline needs to meet the same requirement.
 
+!!! tip "Example pipeline"
+
+    For a complete, working example of the steps on this page, see [interproscan6-pipeline-example](https://github.com/ebi-pf-team/interproscan6-pipeline-example).
+    It runs InterProScan and then passes the results to a downstream step. You can clone it and use it as a starting point for your own pipeline.
+
 ## 1. Add InterProScan as a Git submodule
 
 Add the InterProScan repository to your pipeline, for example under a `subworkflows` directory:
