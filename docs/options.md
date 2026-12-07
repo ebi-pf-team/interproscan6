@@ -73,6 +73,7 @@ The tables below describe the InterProScan 6 parameters, plus the main Nextflow 
 | `--goterms` | Includes Gene Ontology annotations in supported output files. Disabled by default. |
 | `--pathways` | Includes pathway annotations in supported output files. Disabled by default. |
 | `--skip-repr-locations` | Skips the representative-location selection step. Disabled by default. |
+| `--versions` | Writes `versions.yml` with software versions to `--outdir`. Disabled by default. |
 
 !!! info
 

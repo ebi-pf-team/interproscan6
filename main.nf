@@ -13,6 +13,7 @@ params {
     skipInterproVersionCheck: Boolean
     runMl: Boolean
     useGpu: Boolean
+    versions: Boolean
     batchSize: Integer
     subBatchSize: Integer
     cpus: Integer
@@ -90,13 +91,15 @@ workflow {
         !params.skipInterproVersionCheck
     )
 
-    SOFTWARE_VERSIONS(
-        channel.topic('versions'),
-        workflow.manifest.version,
-        workflow.commitId,
-        nextflow.version,
-        params.outdir
-    )
+    if (params.versions) {
+        SOFTWARE_VERSIONS(
+            channel.topic('versions'),
+            workflow.manifest.version,
+            workflow.commitId,
+            nextflow.version,
+            params.outdir
+        )
+    }
 
     workflow.onComplete = {
         if (workflow.success) {
