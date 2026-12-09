@@ -14,7 +14,13 @@ workflow SOFTWARE_VERSIONS {
         ))
         .unique()
         .toList()
-        .map { entries -> uk.ac.ebi.interpro.SoftwareVersions.toYaml(entries) }
+        .map { entries ->
+            def warning = uk.ac.ebi.interpro.SoftwareVersions.unknownWarning(entries)
+            if (warning) {
+                log.warn warning
+            }
+            uk.ac.ebi.interpro.SoftwareVersions.toYaml(entries)
+        }
         .collectFile(name: 'versions.yml', storeDir: outdir, sort: false)
         .set { report }
 

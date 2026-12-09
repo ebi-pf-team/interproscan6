@@ -12,6 +12,7 @@ process SEARCH_GENE3D {
     tuple val(meta), val(meta2), path("hmmsearch.out"), path("cath.tsv"), emit: results
     tuple val(task.process), val('hmmer'), eval("software-version '^# HMMER ([^ ]+).*' hmmsearch -h"), topic: versions
     tuple val(task.process), val('cath-resolve-hits'), eval("software-version '.*v([0-9][^ ]*).*' cath-resolve-hits --version"), topic: versions
+    tuple val(task.process), val('assign_cath_superfamilies.py'), val('unknown'), topic: versions
 
     script:
     """

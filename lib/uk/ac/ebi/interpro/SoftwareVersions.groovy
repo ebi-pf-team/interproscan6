@@ -23,4 +23,16 @@ class SoftwareVersions {
     static String workflowVersion(String version, String commit) {
         return commit ? "${version}-${commit}" : version
     }
+
+    static String unknownWarning(List entries) {
+        def unknowns = new TreeSet<String>()
+        entries.each { entry ->
+            def (process, tool, version) = entry
+            if (version.toString().trim() == 'unknown') {
+                unknowns.add("  - ${tool} (${process})".toString())
+            }
+        }
+        return unknowns.isEmpty() ? null :
+            "Could not determine the version of the following tools, they are reported as 'unknown' in versions.yml:\n${unknowns.join('\n')}"
+    }
 }

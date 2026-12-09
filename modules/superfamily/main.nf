@@ -11,6 +11,7 @@ process SEARCH_SUPERFAMILY {
     output:
     tuple val(meta), val(meta2), path("superfamily.out"), emit: results
     tuple val(task.process), val('hmmer'), eval("software-version '^# HMMER ([^ ]+).*' hmmscan -h"), topic: versions
+    tuple val(task.process), val('ass3_single_threaded.pl'), val('1.75'), topic: versions
 
     script:
     """
