@@ -35,18 +35,23 @@ class FastaFile {
         BufferedReader reader = fastaFile.newReader()
         String seqId
         String line
+        boolean hasSequence = false
 
         try {
             while ((line = reader.readLine()) != null) {
+                line = line.trim()
                 if (line.startsWith(">")) {
                     seqId = line.substring(1).trim()
                 } else {
                     // DO NOT REMOVE. Seqs must be set to uppercase.
                     String seq = line.replaceAll("\\s+", "").toUpperCase()
-                    if (seq.isEmpty()) {
+                    if (seq.isEmpty() || seqId == null) {
                         continue
                     } else if (!pattern.matcher(seq).matches()) {
                         return seqId
+                    }
+                    if (!seqId.isEmpty()) {
+                        hasSequence = true
                     }
                 }
             }
@@ -54,6 +59,9 @@ class FastaFile {
             reader.close()
         }
 
+        if (!hasSequence) {
+            throw new IllegalArgumentException("Input FASTA '${fastaFile.fileName}' contains no sequences.")
+        }
         return null
     }
 
