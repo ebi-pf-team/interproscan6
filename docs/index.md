@@ -2,7 +2,7 @@
 
 [InterPro](http://www.ebi.ac.uk/interpro/) is a database that brings together predictive information on protein function from multiple partner resources. It provides an integrated view of the families, domains and functional sites to which a given protein belongs.
 
-InterProScan is the command‑line designed to scan protein or nucleotide sequences against the InterPro member‑database signatures. Researchers with novel sequences can use InterProScan to annotate their data with family classifications, domain architectures and site predictions.
+InterProScan is the command‑line tool designed to scan protein or nucleotide sequences against the InterPro member‑database signatures. Researchers with novel sequences can use InterProScan to annotate their data with family classifications, domain architectures and site predictions.
 
 InterProScan 6 is the new implementation of InterProScan, built using [Nextflow](https://www.nextflow.io/), a workflow system for creating scalable, portable, and reproducible pipelines.
 

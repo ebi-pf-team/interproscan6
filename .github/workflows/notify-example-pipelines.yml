@@ -1,0 +1,29 @@
+# Trigger CI in interproscan6-pipeline-example whenever main is updated, so the example
+# pipelines are tested against the new InterProScan commit before it is released.
+#
+# Requires the Actions secret EXAMPLE_PIPELINE_DISPATCH_TOKEN: a fine-grained personal access token
+# (or GitHub App token) with access to ebi-pf-team/interproscan6-pipeline-example only, and the
+# permission "Contents: Read and write" (needed to send a repository_dispatch event).
+name: Notify example pipelines
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}   # this workflow only uses the secret token, not GITHUB_TOKEN
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger CI in interproscan6-pipeline-example
+        env:
+          GH_TOKEN: ${{ secrets.EXAMPLE_PIPELINE_DISPATCH_TOKEN }}
+        run: |
+          if [[ -z "${GH_TOKEN}" ]]; then
+            echo "::notice::EXAMPLE_PIPELINE_DISPATCH_TOKEN is not set, so the example pipelines were not notified."
+            exit 0
+          fi
+          gh api repos/ebi-pf-team/interproscan6-pipeline-example/dispatches \
+            -f event_type=interproscan6-updated \
+            -f "client_payload[ref]=${GITHUB_SHA}"
