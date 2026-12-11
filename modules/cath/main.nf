@@ -12,7 +12,7 @@ process SEARCH_GENE3D {
     tuple val(meta), val(meta2), path("hmmsearch.out"), path("cath.tsv"), emit: results
     tuple val(task.process), val('hmmer'), eval("software-version '^# HMMER ([^ ]+).*' hmmsearch -h"), topic: versions
     tuple val(task.process), val('cath-resolve-hits'), eval("software-version '.*v([0-9][^ ]*).*' cath-resolve-hits --version"), topic: versions
-    tuple val(task.process), val('assign_cath_superfamilies.py'), val('unknown'), topic: versions
+    tuple val(task.process), val('assign_cath_superfamilies.py'), val('4.3.0'), topic: versions
 
     script:
     """
@@ -69,6 +69,7 @@ process SEARCH_FUNFAM {
     tuple val(meta), val(meta2), path("hmmsearch.out"), path("resolved.out"), emit: results
     tuple val(task.process), val('hmmer'), eval("software-version '^# HMMER ([^ ]+).*' hmmsearch -h"), topic: versions
     tuple val(task.process), val('cath-resolve-hits'), eval("software-version '.*v([0-9][^ ]*).*' cath-resolve-hits --version"), topic: versions
+    tuple val(task.process), val('pre-funfam.py'), val('52795ae6dd7297fad9a4ed168a85e5201e8de9bd'), topic: versions
 
     script:
     """

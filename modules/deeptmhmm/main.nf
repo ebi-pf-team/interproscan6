@@ -12,6 +12,7 @@ process RUN_DEEPTMHMM_CPU {
     output:
     tuple val(meta), path("outdir"), emit: results
     tuple val(task.process), val('deeptmhmm'), val('1.0'), topic: versions
+    tuple val(task.process), val('fair-esm'), eval("software-version '^([0-9][^ ]*).*' python3 -c \"from importlib.metadata import version; print(version('fair-esm'))\""), topic: versions
 
     script:
     """
@@ -41,6 +42,7 @@ process RUN_DEEPTMHMM_GPU {
     output:
     tuple val(meta), path("outdir"), emit: results
     tuple val(task.process), val('deeptmhmm'), val('1.0'), topic: versions
+    tuple val(task.process), val('fair-esm'), eval("software-version '^([0-9][^ ]*).*' python3 -c \"from importlib.metadata import version; print(version('fair-esm'))\""), topic: versions
 
     script:
     """
