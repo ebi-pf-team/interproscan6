@@ -24,12 +24,6 @@
 
 InterProScan can produce `gff3`, `json`, `jsonl`, `tsv`, and `xml` outputs.
 
-## Software versions
-
-Add `--versions` to a normal analysis command to also write `versions.yml` to
-`--outdir`. This report is disabled by default and is independent of `--formats`
-and `--outprefix`. The flag does not run a separate version-only workflow.
-
 ## GFF3
 
 The GFF3 output follows the standard GFF3 format with InterProScan-specific headers and a FASTA tail section.
