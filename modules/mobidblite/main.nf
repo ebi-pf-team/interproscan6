@@ -8,7 +8,13 @@ process RUN_MOBIDBLITE {
     tuple val(meta), val(meta2), path(fasta)
 
     output:
-    tuple val(meta), val(meta2), path("output.tsv")
+    tuple val(meta), val(meta2), path("output.tsv"), emit: results
+    tuple val(task.process), val('idrpred'), eval("software-version '^([0-9][^ ]*).*' python -c \"from importlib.metadata import version; print(version('idrpred'))\""), topic: versions
+    // Component releases distributed with IDRpred 1.0.3; review when updating that distribution.
+    tuple val(task.process), val('disembl'), val('1.3'), topic: versions
+    tuple val(task.process), val('espritz'), val('1.1'), topic: versions
+    tuple val(task.process), val('tisean'), val('2.1'), topic: versions
+    tuple val(task.process), val('globplot (IDRpred implementation)'), eval("software-version '^([0-9][^ ]*).*' python -c \"from importlib.metadata import version; print(version('idrpred'))\""), topic: versions
 
     script:
     """

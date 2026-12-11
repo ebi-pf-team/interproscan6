@@ -11,7 +11,9 @@ process ADD_XREFS {
     val add_pathways
 
     output:
-    tuple val(meta), path('outputs/*.json', arity: '1..*')
+    tuple val(meta), path('outputs/*.json', arity: '1..*'), emit: results
+    tuple val(task.process), val('groovy'), eval("software-version '^Groovy Version: ([^ ]+).*' groovy --version"), topic: versions
+    tuple val(task.process), val('add-xrefs.groovy'), val('8108edbbde7d92d426081b65686b2caa26ef4889'), topic: versions
 
     script:
     """

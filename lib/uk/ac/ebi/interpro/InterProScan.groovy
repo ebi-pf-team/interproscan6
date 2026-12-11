@@ -103,6 +103,10 @@ class InterProScan {
             name: "use-gpu",
             description: "Enable GPU acceleration for supported ML-based applications."
         ],
+        [
+            name: "versions",
+            description: "Write tool, workflow and Nextflow versions to versions.yml in the output directory. Disabled by default."
+        ],
         /*
         If an option's description is set to null, it will be hidden from the help message
         and no "Unrecognised option" warning will be produced.
@@ -458,7 +462,7 @@ class InterProScan {
         }
 
         result << "\nOutput control:\n"
-        ["outdir", "outprefix", "formats", "goterms", "pathways", "skip-repr-locations"].each { paramName ->
+        ["outdir", "outprefix", "formats", "goterms", "pathways", "skip-repr-locations", "versions"].each { paramName ->
             assert optionsMap.containsKey(paramName)
             result << this.formatOption(paramName, optionsMap[paramName])
         }

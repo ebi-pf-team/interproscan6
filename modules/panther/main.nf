@@ -9,7 +9,8 @@ process SEARCH_PANTHER {
     path hmm
 
     output:
-    tuple val(meta), val(meta2), path("hmmsearch.out")
+    tuple val(meta), val(meta2), path("hmmsearch.out"), emit: results
+    tuple val(task.process), val('hmmer'), eval("software-version '^# HMMER ([^ ]+).*' hmmsearch -h"), topic: versions
 
     script:
     """
@@ -81,7 +82,10 @@ process RUN_TREEGRAFTER {
     path msf
 
     output:
-    tuple val(meta), val(meta2), path("epang.tsv")
+    tuple val(meta), val(meta2), path("epang.tsv"), emit: results
+    tuple val(task.process), val('epa-ng'), eval("software-version '.*EPA-ng[^0-9]*v?([0-9][^ ]*).*' epa-ng --version"), topic: versions
+    tuple val(task.process), val('treegrafter.py'), val('e3cbc2b64e94905b38eaa3f9e386f4c1cecb6a01'), topic: versions
+    tuple val(task.process), val('biopython'), eval("software-version '^([0-9][^ ]*).*' python3 -c \"from importlib.metadata import version; print(version('biopython'))\""), topic: versions
 
     script:
     """
