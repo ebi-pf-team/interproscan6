@@ -3,6 +3,8 @@ FROM interpro/hmmer:3.3
 LABEL name="interpro/sfld"
 LABEL tag="ebiftp"
 
+USER root
+
 ENV PATH="/opt/sfld:${PATH}"
 
 RUN apt-get update && \
@@ -18,3 +20,5 @@ RUN apt-get update && \
 WORKDIR /opt/sfld
 RUN curl -L -O https://ftp.ebi.ac.uk/pub/databases/interpro/databases/sfld/sfld_postprocess && \
     chmod +x ./sfld_postprocess
+
+USER ips

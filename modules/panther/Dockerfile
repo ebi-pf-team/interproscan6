@@ -3,6 +3,8 @@ FROM interpro/hmmer:3.3
 LABEL name="interpro/panther"
 LABEL tag="1.0"
 
+USER root
+
 ENV PATH="/opt/epa-ng:/opt/venv/bin:${PATH}"
 
 RUN apt-get update && \
@@ -31,3 +33,5 @@ RUN curl -L -O https://github.com/pierrebarbera/epa-ng/archive/refs/tags/v0.3.8.
     rm -rf epa-ng-0.3.8/ v0.3.8.tar.gz && \
     python3 -m venv /opt/venv && \
     python3 -m pip install biopython==1.83
+
+USER ips

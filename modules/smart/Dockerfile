@@ -3,6 +3,8 @@ FROM interpro/hmmer:3.3
 LABEL name="interpro/smart"
 LABEL tag="1.0"
 
+USER root
+
 ENV PATH="/opt/hmmer2/bin:${PATH}"
 
 RUN apt-get update && \
@@ -21,3 +23,5 @@ RUN curl -L -O http://eddylab.org/software/hmmer/2.3.2/hmmer-2.3.2.tar.gz && \
     cd /opt/hmmer2 && \
     rm -rf hmmer-2.3.2 hmmer2/man man  && \
     find bin -type f ! -name 'hmmpfam' -delete
+
+USER ips
