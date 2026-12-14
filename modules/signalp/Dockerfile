@@ -14,3 +14,7 @@ RUN pip install --no-cache-dir \
     numpy~=1.21.6 \
     torch~=1.13.1 \
     tqdm~=4.67.1
+
+RUN groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

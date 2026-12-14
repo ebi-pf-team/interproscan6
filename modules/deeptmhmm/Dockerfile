@@ -35,3 +35,7 @@ RUN pip install --no-cache-dir \
     six==1.16.0 \
     tqdm==4.64.1 \
     urllib3==2.7.0
+
+RUN groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

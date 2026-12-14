@@ -46,3 +46,7 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 COPY --from=builder /opt/tmbed/models /opt/tmbed/models
 
 ENV CUBLAS_WORKSPACE_CONFIG=:4096:8
+
+RUN groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

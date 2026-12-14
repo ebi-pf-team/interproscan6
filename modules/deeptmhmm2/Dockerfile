@@ -23,3 +23,7 @@ RUN apt-get -y update \
  && dtm2 --model-dir /opt/deeptmhmm2 --device cpu --threads 2 --simplify-io DeepTMHMM2/sample.fasta /tmp/dtm2-test \
  && rm -rf DeepTMHMM2 /tmp/dtm2-test \
  && chmod -R a+rX /opt/torch /opt/deeptmhmm2
+
+RUN groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips
