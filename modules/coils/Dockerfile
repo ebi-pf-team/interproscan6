@@ -26,3 +26,8 @@ RUN curl -L -O https://github.com/ebi-pf-team/ncoils/archive/refs/tags/2.2.1.tar
     mv ./ncoils .. && \
     cd .. && \
     rm -rf ncoils-2.2.1
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

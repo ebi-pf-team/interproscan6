@@ -29,3 +29,8 @@ WORKDIR /opt/rpsbproc
 RUN curl -L -O https://ftp.ncbi.nih.gov/pub/mmdb/cdd/rpsbproc/RpsbProc-x64-linux.tar.gz && \
     tar -xzf RpsbProc-x64-linux.tar.gz && \
     rm RpsbProc-x64-linux.tar.gz
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

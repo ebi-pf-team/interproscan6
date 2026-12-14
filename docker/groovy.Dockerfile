@@ -17,3 +17,8 @@ RUN apt-get update && \
     apt-get install -y procps && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips
