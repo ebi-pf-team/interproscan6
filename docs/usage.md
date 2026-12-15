@@ -27,6 +27,36 @@ nextflow run ebi-pf-team/interproscan6 \
 
     `--interpro <VERSION>` is optional and defaults to `latest`, but we strongly recommend to pin a specific version (e.g. `--interpro 108.0`) for reproducibility.
 
+## Choosing a container runtime
+
+Select the container runtime with `-profile`:
+
+| Profile | Runtime | Containers run as |
+|---|---|---|
+| `docker` | Docker | The user running Nextflow |
+| `podman` | Rootless Podman (recommended for Podman) | The user running Nextflow |
+| `podman-root` | Podman run as root (e.g. with `sudo`) | root |
+| `singularity` | SingularityCE | The user running Nextflow |
+| `apptainer` | Apptainer | The user running Nextflow |
+
+InterProScan's container images use a non-root user (`ips`, UID 1000) by default. The profiles above override it so that tasks run as the user who launched Nextflow, and files written to the work and output directories belong to that user.
+
+!!! warning "Do not run Nextflow as root"
+
+    Containers run as whichever user launches Nextflow. If Nextflow runs as root, for example with `sudo` or in a CI job that runs as root, the containers also run as root. Run InterProScan as an unprivileged user wherever possible. With Podman, use rootless Podman and the `podman` profile; use `podman-root` only when Podman must run as root.
+
+!!! note "Rootless Podman on RHEL, Rocky Linux and similar systems"
+
+    If tasks fail with `controller 'cpu' is not available`, the system does not let users' containers set CPU limits. An administrator can enable this with:
+
+    ```bash
+    sudo mkdir -p /etc/systemd/system/user@.service.d
+    printf '[Service]\nDelegate=cpu cpuset io memory pids\n' | sudo tee /etc/systemd/system/user@.service.d/delegate.conf
+    sudo systemctl daemon-reload
+    ```
+
+    Then log out and back in.
+
 ## Selecting specific analyses
 
 By default, InterProScan runs all analyses except the deep-learning-based analyses.

@@ -68,11 +68,24 @@ The container images are defined in the InterProScan modules, so you only need t
 
 ```groovy
 profiles {
-    docker      { includeConfig "subworkflows/interproscan6/conf/profiles/docker.config" }
-    singularity { includeConfig "subworkflows/interproscan6/conf/profiles/singularity.config" }
-    apptainer   { includeConfig "subworkflows/interproscan6/conf/profiles/apptainer.config" }
+    docker        { includeConfig "subworkflows/interproscan6/conf/profiles/docker.config" }
+    podman        { includeConfig "subworkflows/interproscan6/conf/profiles/podman.config" }
+    'podman-root' { includeConfig "subworkflows/interproscan6/conf/profiles/podman-root.config" }
+    singularity   { includeConfig "subworkflows/interproscan6/conf/profiles/singularity.config" }
+    apptainer     { includeConfig "subworkflows/interproscan6/conf/profiles/apptainer.config" }
 }
 ```
+
+!!! warning
+
+    The InterProScan images run as a non-root user (`ips`, UID 1000) by default. The Docker and Podman profiles above make containers run as the user who launched Nextflow instead. If you enable Docker or Podman with your own configuration rather than these profiles, set the equivalent run options yourself, or tasks will fail with `Permission denied` when writing to the work directory:
+
+    ```groovy
+    docker.runOptions = '-u $(id -u):$(id -g)'
+    podman.runOptions = '--userns=keep-id -u $(id -u):$(id -g)'   // rootless Podman
+    ```
+
+    See [Choosing a container runtime](usage.md#choosing-a-container-runtime) for details.
 
 If you are running on bare metal (with all dependencies installed locally), you can skip the container profiles. If you use a scheduler such as SLURM or LSF, see [Scaling InterProScan](scaling.md) and the profiles in `conf/profiles/`.
 
