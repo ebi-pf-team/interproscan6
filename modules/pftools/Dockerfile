@@ -2,7 +2,7 @@ FROM sibswiss/pftools AS pftools
 FROM ubuntu:24.04
 
 LABEL name="interpro/pftools"
-LABEL tag="3.2.12"
+LABEL tag="3.2.12-1"
 
 ENV PATH="/opt/pftools:${PATH}"
 

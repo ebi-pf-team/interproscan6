@@ -2,7 +2,7 @@ process SEARCH_SUPERFAMILY {
     label     'mem_min'
     label     'time_short'
     label     'dynamic'
-    container 'interpro/hmmer:3.3'
+    container 'interpro/hmmer:3.3-1'
 
     input:
     tuple val(meta), val(meta2), path(fasta)

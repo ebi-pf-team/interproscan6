@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 LABEL name="interpro/phobius"
-LABEL tag="1.01"
+LABEL tag="1.01-1"
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \

@@ -1,7 +1,7 @@
 FROM python:3.7-slim
 
 LABEL name="interpro/signalp"
-LABEL tag="6.0i"
+LABEL tag="6.0i-1"
 
 ENV TZ=Europe/London
 RUN apt-get update -y && \

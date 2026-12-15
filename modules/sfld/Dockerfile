@@ -1,7 +1,7 @@
-FROM interpro/hmmer:3.3
+FROM interpro/hmmer:3.3-1
 
 LABEL name="interpro/sfld"
-LABEL tag="ebiftp"
+LABEL tag="ebiftp-1"
 
 USER root
 

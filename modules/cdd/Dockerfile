@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/cdd"
-LABEL tag="1.0"
+LABEL tag="1.0-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/blast:/opt/rpsbproc/RpsbProc-x64-linux:${PATH}"

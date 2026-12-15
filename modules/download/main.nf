@@ -2,7 +2,7 @@ process DOWNLOAD {
     maxForks  1
     label     'mem_min'
     label     'time_veryshort'
-    container 'interpro/download:1.0'
+    container 'interpro/download:1.0-1'
 
     input:
     tuple val(name), val(arcname), val(version), val(skip), val(dirpath)

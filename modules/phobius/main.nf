@@ -22,7 +22,7 @@ process SEARCH_PHOBIUS {
     label       'mem_min'
     label       'time_short'
     stageInMode 'copy'
-    container   'interpro/phobius:1.01'
+    container   'interpro/phobius:1.01-1'
 
     input:
     tuple val(meta), path(fasta)

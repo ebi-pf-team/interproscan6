@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/hmmer"
-LABEL tag="3.3"
+LABEL tag="3.3-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/hmmer3/bin:${PATH}"

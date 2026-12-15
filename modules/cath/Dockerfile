@@ -1,7 +1,7 @@
-FROM interpro/hmmer:3.3
+FROM interpro/hmmer:3.3-1
 
 LABEL name="interpro/cath"
-LABEL tag="0.16.10"
+LABEL tag="0.16.10-1"
 
 USER root
 

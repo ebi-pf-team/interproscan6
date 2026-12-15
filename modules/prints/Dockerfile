@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/fingerprintscan"
-LABEL tag="3.597.ebiftp"
+LABEL tag="3.597.ebiftp-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/fingerprintscan:${PATH}"

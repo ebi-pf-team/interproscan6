@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/ncoils"
-LABEL tag="2.2.1"
+LABEL tag="2.2.1-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/ncoils:${PATH}"

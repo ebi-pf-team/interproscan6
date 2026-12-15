@@ -1,7 +1,7 @@
-FROM interpro/hmmer:3.3
+FROM interpro/hmmer:3.3-1
 
 LABEL name="interpro/smart"
-LABEL tag="1.0"
+LABEL tag="1.0-1"
 
 USER root
 

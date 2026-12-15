@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/idrpred"
-LABEL tag="1.0.3"
+LABEL tag="1.0.3-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/venv/bin:/root/.local/bin:${PATH}"

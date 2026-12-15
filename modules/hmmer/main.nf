@@ -2,7 +2,7 @@ process RUN_HMMER {
     label     'mem_min'
     label     'time_medium'
     label     'dynamic'
-    container 'interpro/hmmer:3.3'
+    container 'interpro/hmmer:3.3-1'
 
     input:
     tuple val(meta), path(fasta)

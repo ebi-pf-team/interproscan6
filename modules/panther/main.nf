@@ -2,7 +2,7 @@ process SEARCH_PANTHER {
     label     'mem_low'
     label     'time_short'
     label     'dynamic'
-    container 'interpro/panther:1.0'
+    container 'interpro/panther:1.0-1'
 
     input:
     tuple val(meta), val(meta2), path(fasta)
@@ -74,7 +74,7 @@ process RUN_TREEGRAFTER {
     label     'mem_medium'
     label     'time_short'
     label     'dynamic'
-    container 'interpro/panther:1.0'
+    container 'interpro/panther:1.0-1'
     
     input:
     tuple val(meta), val(meta2), path(json)

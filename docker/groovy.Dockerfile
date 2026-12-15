@@ -1,4 +1,4 @@
-# docker build -t interpro/groovy:4.0.27-1 -f docker/groovy.Dockerfile .
+# docker build -t interpro/groovy:4.0.27-2 -f docker/groovy.Dockerfile .
 
 FROM groovy:4.0.27-jdk17 AS groovy-runtime
 FROM ubuntu:24.04

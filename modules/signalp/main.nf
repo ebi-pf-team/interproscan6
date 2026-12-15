@@ -1,7 +1,7 @@
 process RUN_SIGNALP_CPU {
     label     'mem_medium'
     label     'time_medium'
-    container 'interpro/signalp:6.0i'
+    container 'interpro/signalp:6.0i-1'
 
     input:
     tuple val(meta), path(fasta)
@@ -33,7 +33,7 @@ process RUN_SIGNALP_GPU {
     label     'mem_medium'
     label     'time_medium'
     label     'use_gpu'
-    container 'interpro/signalp:6.0i'
+    container 'interpro/signalp:6.0i-1'
 
     input:
     tuple val(meta), path(fasta)

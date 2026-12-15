@@ -2,7 +2,7 @@
 FROM python:3.10-slim
 
 LABEL name="interpro/deeptmhmm"
-LABEL tag="1.0"
+LABEL tag="1.0-1"
 
 ENV TZ=Europe/London
 

@@ -1,7 +1,7 @@
 process ESL_TRANSLATE {
     label     'mem_low'
     label     'time_short'
-    container 'interpro/esl-translate:0.46'
+    container 'interpro/esl-translate:0.46-1'
 
     input:
     path fasta

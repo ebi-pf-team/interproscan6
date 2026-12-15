@@ -1,7 +1,7 @@
 FROM python:3.9-slim AS builder
 
 LABEL name="interpro/tmbed"
-LABEL tag="1.0.2"
+LABEL tag="1.0.2-1"
 
 ENV TZ=Europe/London
 

@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/esl-translate"
-LABEL tag="0.46"
+LABEL tag="0.46-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/easel:${PATH}"

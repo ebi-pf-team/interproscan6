@@ -2,7 +2,7 @@ process SEARCH_GENE3D {
     label     'mem_min'
     label     'time_short'
     label     'dynamic'
-    container 'interpro/cath:0.16.10'
+    container 'interpro/cath:0.16.10-1'
 
     input:
     tuple val(meta), val(meta2), path(fasta)
@@ -56,7 +56,7 @@ process SEARCH_FUNFAM {
     label     'mem_min'
     label     'time_medium'
     label     'dynamic'
-    container 'interpro/cath:0.16.10'
+    container 'interpro/cath:0.16.10-1'
 
     input:
     tuple val(meta), val(meta2), path(fasta), path(cathgene3d_json)
