@@ -2,7 +2,7 @@ process PREFILTER_SMART {
     label     'mem_min'
     label     'time_veryshort'
     label     'dynamic'
-    container 'interpro/smart:1.0'
+    container 'interpro/smart:1.0-1'
 
     input:
     tuple val(meta), path(fasta)
@@ -70,7 +70,7 @@ process SEARCH_SMART {
     label     'mem_min'
     label     'time_veryshort'
     label     'dynamic'
-    container 'interpro/smart:1.0'
+    container 'interpro/smart:1.0-1'
 
     input:
     tuple val(meta), path(seqs_zip)

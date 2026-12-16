@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/hmmer"
-LABEL tag="3.3"
+LABEL tag="3.3-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/hmmer3/bin:${PATH}"
@@ -29,3 +29,8 @@ RUN mkdir -p /opt/hmmer3 && \
     make install && \
     cd /opt && \
     rm -rf hmmer-3.3 /opt/hmmer3/share
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

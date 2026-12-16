@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/esl-translate"
-LABEL tag="0.46"
+LABEL tag="0.46-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/easel:${PATH}"
@@ -29,3 +29,8 @@ RUN curl -L -O http://eddylab.org/software/hmmer/hmmer-3.3.tar.gz && \
     mv miniapps/esl-translate /opt/easel && \
     cd /opt/easel && \
     rm -rf hmmer-3.3 
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

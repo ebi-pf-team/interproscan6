@@ -2,7 +2,7 @@ process SEARCH_SFLD {
     label     'mem_min'
     label     'time_veryshort'
     label     'dynamic'
-    container 'interpro/sfld:ebiftp'
+    container 'interpro/sfld:ebiftp-1'
 
     input:
     tuple val(meta), path(fasta)

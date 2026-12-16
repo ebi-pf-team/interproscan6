@@ -38,7 +38,7 @@ process RUN_TMBED_CPU {
     label     'mem_high'
     label     'time_medium'
     label     'dynamic'
-    container 'interpro/tmbed:1.0.2'
+    container 'interpro/tmbed:1.0.2-1'
 
     input:
     tuple val(meta), path(fasta)
@@ -62,7 +62,7 @@ process RUN_TMBED_GPU {
     label     'mem_medium'
     label     'time_short'
     label     'use_gpu'
-    container 'interpro/tmbed:1.0.2'
+    container 'interpro/tmbed:1.0.2-1'
 
     input:
     tuple val(meta), path(fasta)

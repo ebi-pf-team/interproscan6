@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/idrpred"
-LABEL tag="1.0.3"
+LABEL tag="1.0.3-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/venv/bin:/root/.local/bin:${PATH}"
@@ -25,3 +25,8 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
     unzip idrpred.zip && \
     uv pip install /opt/idrpred-1.0.3 && \
     rm -rf /opt/idrpred-1.0.3 /opt/idrpred.zip
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

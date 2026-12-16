@@ -1,7 +1,7 @@
 process REPRESENTATIVE_LOCATIONS {
     label     'mem_medium'
     label     'time_short'
-    container 'interpro/groovy:4.0.27-1'
+    container 'interpro/groovy:4.0.27-2'
 
     input:
     tuple val(meta), path(json, arity: '1..*', name: 'inputs/*')

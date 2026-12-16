@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/cdd"
-LABEL tag="1.0"
+LABEL tag="1.0-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/blast:/opt/rpsbproc/RpsbProc-x64-linux:${PATH}"
@@ -29,3 +29,8 @@ WORKDIR /opt/rpsbproc
 RUN curl -L -O https://ftp.ncbi.nih.gov/pub/mmdb/cdd/rpsbproc/RpsbProc-x64-linux.tar.gz && \
     tar -xzf RpsbProc-x64-linux.tar.gz && \
     rm RpsbProc-x64-linux.tar.gz
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

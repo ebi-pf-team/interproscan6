@@ -2,7 +2,7 @@ process RUN_DEEPTMHMM2_CPU {
     label     'mem_high'
     label     'time_medium'
     label     'dynamic'
-    container 'interpro/deeptmhmm2:0.1.0-ffccb76'
+    container 'interpro/deeptmhmm2:0.1.0-526f6c6-1'
 
     input:
     tuple val(meta), path(fasta)
@@ -29,7 +29,7 @@ process RUN_DEEPTMHMM2_GPU {
     label     'mem_high'
     label     'time_short'
     label     'use_gpu'
-    container 'interpro/deeptmhmm2:0.1.0-ffccb76'
+    container 'interpro/deeptmhmm2:0.1.0-526f6c6-1'
 
     input:
     tuple val(meta), path(fasta)

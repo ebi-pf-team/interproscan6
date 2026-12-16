@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 LABEL name="interpro/fingerprintscan"
-LABEL tag="3.597.ebiftp"
+LABEL tag="3.597.ebiftp-1"
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PATH="/opt/fingerprintscan:${PATH}"
@@ -20,3 +20,8 @@ RUN apt-get update && \
 WORKDIR /opt/fingerprintscan
 RUN curl -L -O https://ftp.ebi.ac.uk/pub/databases/interpro/databases/prints/fingerPRINTScan && \
     chmod +x ./fingerPRINTScan
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

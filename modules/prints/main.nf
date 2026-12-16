@@ -1,7 +1,7 @@
 process RUN_PRINTS {
     label     'mem_medium'
     label     'time_short'
-    container 'interpro/fingerprintscan:3.597.ebiftp'
+    container 'interpro/fingerprintscan:3.597.ebiftp-1'
 
     input:
     tuple val(meta), path(fasta)

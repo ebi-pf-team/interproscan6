@@ -6,7 +6,7 @@ process RUN_PSSCAN {
     */
     label     'mem_min'
     label     'time_medium'
-    container 'interpro/pftools:3.2.12'
+    container 'interpro/pftools:3.2.12-1'
 
     input:
         tuple val(meta), path(fasta)
@@ -80,7 +80,7 @@ process PARSE_PSSCAN {
 
 process RUN_PFSEARCH {
     label     'mem_min', 'time_medium', 'dynamic'
-    container 'interpro/pftools:3.2.12'
+    container 'interpro/pftools:3.2.12-1'
 
     input:
     tuple val(meta), path(fasta)

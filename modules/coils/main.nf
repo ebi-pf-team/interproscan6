@@ -1,7 +1,7 @@
 process RUN_COILS {
     label     'mem_min'
     label     'time_veryshort'
-    container 'interpro/ncoils:2.2.1'
+    container 'interpro/ncoils:2.2.1-1'
 
     input:
     tuple val(meta), path(fasta)

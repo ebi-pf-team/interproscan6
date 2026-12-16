@@ -2,7 +2,7 @@ process RUN_DEEPTMHMM_CPU {
     label       'mem_high'
     label       'time_medium'
     label       'dynamic'
-    container   'interpro/deeptmhmm:1.0'
+    container   'interpro/deeptmhmm:1.0-1'
     stageInMode 'copy'
 
     input:
@@ -30,7 +30,7 @@ process RUN_DEEPTMHMM_GPU {
     label       'time_short'
     label       'use_gpu'
     label       'dynamic'
-    container   'interpro/deeptmhmm:1.0'
+    container   'interpro/deeptmhmm:1.0-1'
     stageInMode 'copy'
 
     input:

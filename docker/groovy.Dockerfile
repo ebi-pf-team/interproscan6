@@ -1,4 +1,4 @@
-# docker build -t interpro/groovy:4.0.27-1 -f docker/groovy.Dockerfile .
+# docker build -t interpro/groovy:4.0.27-2 -f docker/groovy.Dockerfile .
 
 FROM groovy:4.0.27-jdk17 AS groovy-runtime
 FROM ubuntu:24.04
@@ -17,3 +17,8 @@ RUN apt-get update && \
     apt-get install -y procps && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
+
+RUN userdel -r ubuntu && \
+    groupadd -g 1000 ips && \
+    useradd -u 1000 -g ips -M -s /usr/sbin/nologin ips
+USER ips

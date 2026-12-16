@@ -2,7 +2,7 @@ process RUN_MOBIDBLITE {
     label     'mem_min'
     label     'time_veryshort'
     label     'dynamic'
-    container 'interpro/idrpred:1.0.3'
+    container 'interpro/idrpred:1.0.3-1'
 
     input:
     tuple val(meta), val(meta2), path(fasta)

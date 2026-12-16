@@ -3,7 +3,7 @@ process SEARCH_PIRSF {
     label     'mem_low'
     label     'time_short'
     label     'dynamic'
-    container 'interpro/hmmer:3.3'
+    container 'interpro/hmmer:3.3-1'
 
     input:
     tuple val(meta), path(fasta)
