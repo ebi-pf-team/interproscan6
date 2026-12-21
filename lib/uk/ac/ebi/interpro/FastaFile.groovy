@@ -45,8 +45,10 @@ class FastaFile {
                 } else {
                     // DO NOT REMOVE. Seqs must be set to uppercase.
                     String seq = line.replaceAll("\\s+", "").toUpperCase()
-                    if (seq.isEmpty() || seqId == null) {
+                    if (seq.isEmpty()) {
                         continue
+                    } else if (seqId == null) {
+                        throw new IllegalArgumentException("Invalid FASTA in '${fastaFile.fileName}'. Expected a header before sequence data.")
                     } else if (!pattern.matcher(seq).matches()) {
                         return seqId
                     }
@@ -121,7 +123,7 @@ class FastaFile {
         if (ok) {
             writer.writeLine(header)
             outSeq.toString()
-                  .eachMatch(/.{1,60}/) { writer.writeLine(it) }
+                    .eachMatch(/.{1,60}/) { writer.writeLine(it) }
         }
     }
 
