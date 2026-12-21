@@ -35,9 +35,12 @@ class FastaFile {
         BufferedReader reader = fastaFile.newReader()
         String seqId
         String line
+        boolean firstLine = true
 
         try {
             while ((line = reader.readLine()) != null) {
+                firstLine = false
+                line = line.trim()
                 if (line.startsWith(">")) {
                     seqId = line.substring(1).trim()
                 } else if (seqId == null) {

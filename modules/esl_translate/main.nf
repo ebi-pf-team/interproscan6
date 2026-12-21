@@ -11,7 +11,7 @@ process ESL_TRANSLATE {
 
     script:
     """
-    awk '/^[[:space:]]*>/ { header = 1 } header' "${fasta}" > "${fasta}.nocomments"
+    awk '/^>/ { h = 1 } h || !/^;/' "${fasta}" > "${fasta}.nocomments"
     esl-translate "${fasta}.nocomments" > translated.fasta
     """
 }
