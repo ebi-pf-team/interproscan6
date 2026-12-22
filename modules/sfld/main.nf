@@ -9,7 +9,9 @@ process SEARCH_SFLD {
     tuple path(hmm), path(sites)
 
     output:
-    tuple val(meta), path("hmmsearch.out"), path("sfld.tsv")
+    tuple val(meta), path("hmmsearch.out"), path("sfld.tsv"), emit: results
+    tuple val(task.process), val('hmmer'), eval("software-version '^# HMMER ([^ ]+).*' hmmsearch -h"), topic: versions
+    tuple val(task.process), val('sfld_postprocess'), val('a8f002fb826eab6a8053379ed2d687819dd237c133ddbabd59825670a295dc59'), topic: versions
 
     script:
     """

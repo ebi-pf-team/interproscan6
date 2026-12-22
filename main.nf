@@ -1,5 +1,6 @@
 include { INIT_PIPELINE } from './subworkflows/init/pipeline'
 include { INTERPROSCAN  } from './workflows/interproscan'
+include { SOFTWARE_VERSIONS } from './subworkflows/software_versions'
 
 params {
     help: Boolean
@@ -12,6 +13,7 @@ params {
     skipInterproVersionCheck: Boolean
     runMl: Boolean
     useGpu: Boolean
+    versions: Boolean
     batchSize: Integer
     subBatchSize: Integer
     cpus: Integer
@@ -88,6 +90,16 @@ workflow {
         params.globus,
         !params.skipInterproVersionCheck
     )
+
+    if (params.versions) {
+        SOFTWARE_VERSIONS(
+            channel.topic('versions'),
+            workflow.manifest.version,
+            workflow.commitId,
+            nextflow.version,
+            params.outdir
+        )
+    }
 
     workflow.onComplete = {
         if (workflow.success) {
