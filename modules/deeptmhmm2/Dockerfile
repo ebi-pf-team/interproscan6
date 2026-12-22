@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 
 LABEL name="interpro/deeptmhmm2"
-LABEL tag="0.1.0-526f6c6"
+LABEL tag="0.1.0-526f6c6-1"
 
 WORKDIR /opt/deeptmhmm2
 

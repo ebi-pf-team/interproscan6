@@ -2,14 +2,14 @@ process RUN_DEEPTMHMM2_CPU {
     label     'mem_high'
     label     'time_medium'
     label     'dynamic'
-    container 'interpro/deeptmhmm2:0.1.0-ffccb76'
+    container 'interpro/deeptmhmm2:0.1.0-526f6c6-1'
 
     input:
     tuple val(meta), path(fasta)
 
     output:
     tuple val(meta), path("deeptmhmm2.json"), emit: results
-    tuple val(task.process), val('deeptmhmm2'), val('0.1.0-ffccb76'), topic: versions
+    tuple val(task.process), val('deeptmhmm2'), val('0.1.0-526f6c6-1'), topic: versions
 
     script:
     """
@@ -30,14 +30,14 @@ process RUN_DEEPTMHMM2_GPU {
     label     'mem_high'
     label     'time_short'
     label     'use_gpu'
-    container 'interpro/deeptmhmm2:0.1.0-ffccb76'
+    container 'interpro/deeptmhmm2:0.1.0-526f6c6-1'
 
     input:
     tuple val(meta), path(fasta)
 
     output:
     tuple val(meta), path("deeptmhmm2.json"), emit: results
-    tuple val(task.process), val('deeptmhmm2'), val('0.1.0-ffccb76'), topic: versions
+    tuple val(task.process), val('deeptmhmm2'), val('0.1.0-526f6c6-1'), topic: versions
 
     script:
     """
